@@ -1,0 +1,29 @@
+{
+  "name": "vibemotion-master-hub",
+  "version": "1.0.0",
+  "description": "All-in-One VibeMotion & Blender 3D Master Hub (95+ Interactive Remotion MG + 15 Blender 3D Templates)",
+  "scripts": {
+    "dev": "vite --port 5195 --host 127.0.0.1",
+    "preview:web": "vite --port 5195 --host 127.0.0.1",
+    "studio": "remotion studio src/index.ts",
+    "build:web": "vite build",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.242",
+    "@remotion/player": "4.0.242",
+    "lucide-react": "^0.468.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.242",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "5.7.2",
+    "vite": "^6.0.6"
+  }
+}
