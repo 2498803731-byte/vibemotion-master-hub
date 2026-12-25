@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Esther 港风礼仪高定动效总览 · VibeMotion Master Hub</title>
+  <style>
+    :root {
+      --bg: #080a0f;
+      --surface: #111520;
+      --surface-2: #171d2b;
+      --gold: #d3b464;
+      --gold-soft: rgba(211, 180, 100, 0.16);
+      --teal: #367588;
+      --teal-soft: rgba(54, 117, 136, 0.24);
+      --text: #f6f7fa;
+      --muted: #98a2b3;
+      --border: rgba(255, 255, 255, 0.10);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse 90% 45% at 50% 0%, rgba(54, 117, 136, 0.22), transparent 65%), var(--bg);
+      color: var(--text);
+      font-family: "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+    }
+    a { color: inherit; text-decoration: none; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      background: rgba(8, 10, 15, 0.84);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 15px;
+      letter-spacing: 0.04em;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--teal));
+      box-shadow: 0 0 12px var(--gold);
+    }
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill-link {
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04);
+      color: #dbe4f0;
+      transition: all 0.2s;
+    }
+    .pill-link:hover { border-color: var(--gold); color: var(--gold); }
+    .pill-link.primary {
+      background: linear-gradient(90deg, var(--gold), #e5ca7e);
+      color: #141618;
+      border-color: transparent;
+    }
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 30px 24px 72px;
+    }
+    .hero {
+      background: linear-gradient(145deg, rgba(23, 29, 43, 0.92), rgba(14, 18, 28, 0.96));
+      border: 1px solid rgba(211, 180, 100, 0.28);
+      border-radius: 22px;
+      padding: 28px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+    }
+    .hero h1 span { color: var(--gold); }
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 720px;
+    }
+    .swatches {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+    .swatch {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-family: Consolas, monospace;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .swatch i {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    .controls {
+      margin: 26px 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      padding: 8px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .filter-btn.active {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+    .sound-toggle {
+      padding: 8px 15px;
+      border-radius: 10px;
+      border: 1px solid rgba(54, 117, 136, 0.65);
+      background: var(--teal-soft);
+      color: #cceeff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s, border-color 0.22s, box-shadow 0.22s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(211, 180, 100, 0.55);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+    }
+    .video-wrap {
+      position: relative;
+      aspect-ratio: 9 / 16;
+      max-height: 410px;
+      width: 100%;
+      background: #000;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .video-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #0b0d12;
+      display: block;
+    }
+    .badge-row {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+    .code-badge {
+      font-family: Consolas, monospace;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(20, 22, 24, 0.85);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+    }
+    .time-badge {
+      font-family: Consolas, monospace;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(20, 22, 24, 0.78);
+      color: #e2e8f0;
+    }
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .card-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .card-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.55;
+      flex: 1;
+    }
+    .foley-chip {
+      font-size: 11.5px;
+      color: #93c5fd;
+      background: rgba(54, 117, 136, 0.22);
+      border: 1px solid rgba(54, 117, 136, 0.45);
+      padding: 5px 10px;
+      border-radius: 8px;
+    }
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .btn-sm {
+      flex: 1;
+      text-align: center;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.05);
+      color: #f1f5f9;
+      cursor: pointer;
+    }
+    .btn-sm.gold {
+      border-color: rgba(211,180,100,0.45);
+      background: var(--gold-soft);
+      color: #f3da8b;
+    }
+    .suites-section {
+      margin-top: 46px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+    }
+    .suites-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .suite-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .suite-card:hover { border-color: var(--gold); }
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.86);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+    .modal.open { display: flex; }
+    .modal-inner {
+      background: #10141e;
+      border: 1px solid rgba(211, 180, 100, 0.45);
+      border-radius: 20px;
+      padding: 18px;
+      max-width: 440px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .modal video {
+      width: 100%;
+      max-height: 70vh;
+      border-radius: 14px;
+      background: #000;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>ALL MG TEMPLATES HUB · ESTHER 港风高定动效总览</span>
+    </div>
+    <nav class="nav-links">
+      <a class="pill-link primary" href="./index.html?suite=esther13">打开交互改字工作台 (Esther 13)</a>
+      <a class="pill-link" href="./index.html?suite=top40">Top 40 律动库</a>
+      <a class="pill-link" href="./index.html?suite=hub43">全量 MG+3D 库 (43)</a>
+      <a class="pill-link" href="./index.html?suite=aireal12">双版复刻库 (12)</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>《客户推辞礼物怎么办》<span>全 13 套核心动效 &amp; 拟音预览墙</span></h1>
+        <p>
+          完整收录本片 V10 成片所使用的全部 MG 动效、Vogue 级人物探头蒙版、Blender 4.2 实景 3D 建模与 9 大真实物理材质拟音（Real Foley）。每张卡片支持直接循环预览与点击开声试听，也可一键进入 Master Hub 在线改字换色复用。
+        </p>
+        <div class="swatches">
+          <span class="swatch"><i style="background:#D3B464"></i>#D3B464 香槟金</span>
+          <span class="swatch"><i style="background:#367588"></i>#367588 孔雀蓝</span>
+          <span class="swatch"><i style="background:#141618"></i>#141618 曜石黑</span>
+          <span class="swatch"><i style="background:#FAF9F6"></i>#FAF9F6 珍珠白</span>
+          <span class="swatch">9:16 竖屏 · 30fps · BT.709 原色 · 无字幕安全区</span>
+        </div>
+      </div>
+      <a class="pill-link primary" style="padding:12px 20px;font-size:14px;" href="./index.html?suite=esther13">
+        进入全量 108+ 模板交互工作台 →
+      </a>
+    </section>
+
+    <div class="controls">
+      <div class="filters" id="filters">
+        <button class="filter-btn active" data-cat="all">全部效果 (13)</button>
+        <button class="filter-btn" data-cat="mask">人物探头蒙版 (2)</button>
+        <button class="filter-btn" data-cat="mg">节奏卡片 / MG (6)</button>
+        <button class="filter-btn" data-cat="editorial">手账 / 扇形 / 聚焦 (3)</button>
+        <button class="filter-btn" data-cat="3d">Blender 3D 实景 (2)</button>
+      </div>
+      <button class="sound-toggle" id="globalMuteBtn">🔊 当前：点击卡片大图开声试听真实拟音</button>
+    </div>
+
+    <section class="grid" id="grid"></section>
+
+    <section class="suites-section">
+      <h2 style="margin:0;font-size:20px;">VibeMotion Master Hub 全量 4 大模板库直达（共 108+ 模板）</h2>
+      <div class="suites-grid">
+        <a class="suite-card" href="./index.html?suite=esther13">
+          <strong style="color:#D3B464;">01 · 港风礼仪口播高定库 (13 套)</strong>
+          <span style="font-size:12.5px;color:#98a2b3;">本片同款全套：Vogue 人物探头蒙版、极速骨牌 3D、P09 撕纸、丝滑 3D 切牌、白底小波点三棱柱、3D04 原色工牌。</span>
+        </a>
+        <a class="suite-card" href="./index.html?suite=top40">
+          <strong style="color:#a5b4fc;">02 · GitHub Top 40 爆款律动库 (40 套)</strong>
+          <span style="font-size:12.5px;color:#98a2b3;">P01–P40 涵盖 P02 鱼眼聚焦、P09 撕纸快闪、动能排版、节奏卡点等 40 套爆款短视频动效。</span>
+        </a>
+        <a class="suite-card" href="./index.html?suite=hub43">
+          <strong style="color:#34d399;">03 · 全量 MG + Blender 3D 库 (43 套)</strong>
+          <span style="font-size:12.5px;color:#98a2b3;">包含 vibe01 螺旋手账、vibe02 毛玻璃扇形、8 大短视频风格、剪映透明贴纸与 11 套 Blender 3D 场景。</span>
+        </a>
+        <a class="suite-card" href="./index.html?suite=aireal12">
+          <strong style="color:#fbbf24;">04 · VHS / 相机 / 抽屉 / 三连双版库 (12 套)</strong>
+          <span style="font-size:12.5px;color:#98a2b3;">9:16 竖屏 + 16:9 横屏双版实时同屏预览与参数同步导出。</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="modal">
+    <div class="modal-inner">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong id="modalTitle" style="font-size:15px;"></strong>
+        <button id="modalClose" style="background:none;border:none;color:#cbd5e1;font-size:20px;cursor:pointer;">✕</button>
+      </div>
+      <video id="modalVideo" controls autoplay loop playsinline></video>
+      <div id="modalMeta" style="font-size:12.5px;color:#d3b464;"></div>
+    </div>
+  </div>
+
+  <script>
+    const EFFECTS = [
+      { id: 'est01', code: 'EST-01', cat: 'mg', time: '00:01.2 – 00:04.3', title: 'B-Roll 安全区上置大标题', desc: '顶部留白区右对齐单行衬线大字「客户推辞礼物怎么办？」+ 孔雀蓝徽标 + 香槟金动态下划线，1.0× 原尺寸无缩放衔接下一镜。', foley: '丝绸面料轻拂风声', clip: './esther-previews/est01_broll_title.mp4', poster: './esther-previews/est01_broll_title.jpg' },
+      { id: 'est02', code: 'EST-02', cat: 'mg', time: '00:04.3 – 00:06.7', title: 'Q 弹律动对白气泡', desc: '放大白底香槟金边孔雀蓝竖杠气泡「太客气了，不用了」，加入弹性过冲与自然微幅律动摇摆。', foley: '清脆有机水滴冒泡音', clip: './esther-previews/est02_speech_bubble.mp4', poster: './esther-previews/est02_speech_bubble.jpg' },
+      { id: 'est03', code: 'EST-03', cat: 'mask', time: '00:06.7 – 00:11.8', title: 'Vogue 香槟柔光人物探头蒙版（英文）', desc: '明亮通透暖香槟珠光柔焦背景 + 上条纹下实心杂志巨字 ESTHER + GPU 人像精细抠像头顶探出画框 + 中部字幕安全区 + 两张高定静物摄影卡与底部水印，结尾关键帧平滑平移入下镜。', foley: '真实徕卡机械快门 + 左右声道重磅相纸落桌', clip: './esther-previews/est03_vogue_en_mask.mp4', poster: './esther-previews/est03_vogue_en_mask.jpg' },
+      { id: 'est04', code: 'EST-04', cat: '3d', time: '00:11.8 – 00:18.1', title: 'Blender 3D 极速多米诺骨牌重压（1.65×）', desc: 'Blender 4.2 实景渲染孔雀蓝骨牌 1.65× 极速推倒，放大顶部「01 / 忌 · 强行硬塞」与左下引语标签，右下角无缝衔接方形人物画框。', foley: '6 连击硬木/象牙骨牌推倒 + 腕表棘轮 + 电影超低频冲击', clip: './esther-previews/est04_3d_domino.mp4', poster: './esther-previews/est04_3d_domino.jpg' },
+      { id: 'est05', code: 'EST-05', cat: 'mg', time: '00:18.1 – 00:22.5', title: 'P09 撕纸拼贴快闪 & 人物弧线换位', desc: '黑金/孔雀蓝/白锯齿撕纸条依次从左右切入，右下角人物方框带弧线律动切至左下角，配合 30fps 顺滑微摆与右侧金卡标注。', foley: '粗粝牛皮纸撕裂 + 拼贴拍打 + 脆爽皮带扣击', clip: './esther-previews/est05_p09_torn_paper.mp4', poster: './esther-previews/est05_p09_torn_paper.jpg' },
+      { id: 'est06', code: 'EST-06', cat: 'mg', time: '00:23.5 – 00:28.3', title: '丝滑连续弹簧 3D 弧线切牌', desc: '连续阻尼弹簧驱动的 3D 卡片弧线飞出与后排补位（零生硬跳切、零抖动眩光），叠加 84 BPM 轻微摇摆律动与左下红框区三步高亮文案。', foley: '真实荷官纸牌滑推 + 缎面滑移 + 木质拨弦', clip: './esther-previews/est06_3d_card_deck.mp4', poster: './esther-previews/est06_3d_card_deck.jpg' },
+      { id: 'est07', code: 'EST-07', cat: 'editorial', time: '00:28.3 – 00:35.4', title: 'vibe02 毛玻璃文件夹 + 13 卡扇形（含人物）', desc: '点阵纸底与裁切角标，毛玻璃文件夹依次收纳公营/酒店/传媒三卡后展开 13 张径向扇形画廊，右下角优雅嵌入方形人物蒙版。', foley: '清冷磨砂玻璃轻叩 3 声 + 13 张真实纸牌快速搓扇展开', clip: './esther-previews/est07_vibe02_folder.mp4', poster: './esther-previews/est07_vibe02_folder.jpg' },
+      { id: 'est08', code: 'EST-08', cat: 'editorial', time: '00:35.4 – 00:38.6', title: 'vibe01 3D 螺旋线圈笔记本翻页', desc: '3D 透视金属线圈手账本向上掀开封面，呈现核心认知反转「他不收礼物 ≠ 不领你的情」、动态声波与金色勾选清单。', foley: '厚棉纸大开本翻页 + 真实钢笔纸面勾选摩擦声', clip: './esther-previews/est08_vibe01_notebook.mp4', poster: './esther-previews/est08_vibe01_notebook.jpg' },
+      { id: 'est09', code: 'EST-09', cat: 'mask', time: '00:38.6 – 00:41.5', title: 'Vogue 香槟柔光人物探头蒙版（中文）', desc: '同款暖香槟珠光虚化，顶部升级为条纹渐变中文巨字「仍坚持拒收」与「优雅退场」水印，下方配「大方收回 / 温暖补句」高定静物摄影卡。', foley: '单反机械快门 + 亚光相纸落桌', clip: './esther-previews/est09_vogue_cn_mask.mp4', poster: './esther-previews/est09_vogue_cn_mask.jpg' },
+      { id: 'est10', code: 'EST-10', cat: 'mg', time: '00:41.5 – 00:45.0', title: '商务双节点金线流程条', desc: '顶部黑金节点 01「大方先收回」→ SVG 金线箭步绘制 → 孔雀蓝节点 02「补上一句」，并在切入下镜前零闪帧丝滑退场。', foley: '瑞士腕表表冠旋转棘轮 + 机械开关锁止', clip: './esther-previews/est10_exec_twostep.mp4', poster: './esther-previews/est10_exec_twostep.jpg' },
+      { id: 'est11', code: 'EST-11', cat: 'mg', time: '00:45.0 – 00:50.2', title: '白底小波点 3D 翻转三棱柱', desc: '纯白细腻孔雀蓝/香槟金双色小波点缓动底纹 + 三根立体三棱柱随口播依次 90° 丝滑翻转（无眩光无抖动）+ 左侧放大收尾文案。', foley: '奢牌机场机械翻页牌（Split-Flap）三声脆响', clip: './esther-previews/est11_polka_prism.mp4', poster: './esther-previews/est11_polka_prism.jpg' },
+      { id: 'est12', code: 'EST-12', cat: 'editorial', time: '00:55.4 – 00:59.2', title: '孔雀蓝金 P02 屏摄鱼眼金句聚焦', desc: '定制暖孔雀蓝 × 香槟金柔光点阵影棚背景，鱼眼透视前摇后迅速推近，单行金色荧光笔高光横扫「是应该让大家都感觉到舒服。」。', foley: '电影镜头推近气浪 + 绒面荧光笔横扫 & 温暖和声高潮', clip: './esther-previews/est12_p02_fisheye.mp4', poster: './esther-previews/est12_p02_fisheye.jpg' },
+      { id: 'est13', code: 'EST-13', cat: '3d', time: '00:59.2 – 01:01.9', title: 'Blender 3D04 原色金属悬挂工牌', desc: 'Blender 4.2 Standard 原色管线实景渲染：窗影珍珠白墙面 + 香槟金正圆伸缩扣 E. + 原色女士照片工牌 + 物理摆动「关注我 / 学礼仪」双珐琅吊牌。', foley: '真实黄铜扣环金属清脆碰撞 + 沙龙铃韵优雅收尾', clip: './esther-previews/est13_3d04_lanyard.mp4', poster: './esther-previews/est13_3d04_lanyard.jpg' },
+    ];
+
+    const grid = document.getElementById('grid');
+    const modal = document.getElementById('modal');
+    const modalVideo = document.getElementById('modalVideo');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalMeta = document.getElementById('modalMeta');
+
+    function render(cat) {
+      grid.innerHTML = '';
+      const list = cat === 'all' ? EFFECTS : EFFECTS.filter(e => e.cat === cat);
+      list.forEach(item => {
+        const el = document.createElement('article');
+        el.className = 'card';
+        el.innerHTML = `
+          <div class="video-wrap" title="点击放大并开声试听 V10 真实拟音">
+            <video src="${item.clip}" poster="${item.poster}" autoplay loop muted playsinline preload="metadata"></video>
+            <div class="badge-row">
+              <span class="code-badge">${item.code}</span>
+              <span class="time-badge">${item.time}</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-title">${item.title}</div>
+            <div class="card-desc">${item.desc}</div>
+            <div class="foley-chip">🔊 真实拟音：${item.foley}</div>
+            <div class="card-actions">
+              <button class="btn-sm" data-open="${item.id}">▶ 大图开声试听</button>
+              <a class="btn-sm gold" href="./index.html?suite=esther13">工作台复用 →</a>
+            </div>
+          </div>
+        `;
+        const openFn = () => {
+          modalTitle.textContent = `${item.code} · ${item.title}`;
+          modalMeta.textContent = `片段时间：${item.time} ｜ 真实拟音：${item.foley}`;
+          modalVideo.src = item.clip;
+          modalVideo.muted = false;
+          modal.classList.add('open');
+          modalVideo.play().catch(() => {});
+        };
+        el.querySelector('.video-wrap').addEventListener('click', openFn);
+        el.querySelector('[data-open]').addEventListener('click', openFn);
+        grid.appendChild(el);
+      });
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        render(btn.dataset.cat);
+      });
+    });
+
+    document.getElementById('modalClose').addEventListener('click', () => {
+      modalVideo.pause();
+      modal.classList.remove('open');
+    });
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modalVideo.pause();
+        modal.classList.remove('open');
+      }
+    });
+
+    render('all');
+  </script>
+</body>
+</html>
