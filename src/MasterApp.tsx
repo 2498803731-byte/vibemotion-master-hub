@@ -1,20 +1,21 @@
 import React, { useState } from 'react';
-import { Box, Clapperboard, Crown, ExternalLink, Sparkles } from 'lucide-react';
+import { Box, Clapperboard, Crown, ExternalLink, Flame, Sparkles } from 'lucide-react';
 import { App as Top40App } from './suites/top40/preview/App';
 import { PreviewApp as Hub43App } from './suites/hub43/preview/PreviewApp';
 import { PreviewApp as AiReal12App } from './suites/aireal12/preview/PreviewApp';
 import { PreviewApp as Esther13App } from './suites/esther13/preview/PreviewApp';
+import { PreviewApp as Kae14App } from './suites/kae14/preview/PreviewApp';
 
-type SuiteKey = 'top40' | 'hub43' | 'aireal12' | 'esther13';
+type SuiteKey = 'kae14' | 'esther13' | 'top40' | 'hub43' | 'aireal12';
 
 function getInitialSuite(): SuiteKey {
   if (typeof window !== 'undefined') {
     const q = new URLSearchParams(window.location.search).get('suite');
-    if (q === 'top40' || q === 'hub43' || q === 'aireal12' || q === 'esther13') {
+    if (q === 'kae14' || q === 'top40' || q === 'hub43' || q === 'aireal12' || q === 'esther13') {
       return q;
     }
   }
-  return 'esther13';
+  return 'kae14';
 }
 
 export const MasterApp: React.FC = () => {
@@ -51,11 +52,30 @@ export const MasterApp: React.FC = () => {
             VIBEMOTION MASTER HUB
           </span>
           <span style={{ fontSize: 11, color: '#94a3b8', background: 'rgba(255,255,255,0.06)', padding: '2px 8px', borderRadius: 99 }}>
-            全量 108+ 动效 & 17 套 3D
+            全量 122+ 动效 & 22 套 3D
           </span>
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 5, flexWrap: 'wrap' }}>
+          <button
+            onClick={() => setSuite('kae14')}
+            style={{
+              border: suite === 'kae14' ? '1px solid #E6BD83' : '1px solid rgba(255,255,255,0.1)',
+              background: suite === 'kae14' ? 'rgba(139, 30, 40, 0.42)' : 'rgba(255,255,255,0.03)',
+              color: suite === 'kae14' ? '#FAF5EE' : '#94a3b8',
+              borderRadius: 8,
+              padding: '5px 11px',
+              fontSize: 12,
+              fontWeight: 700,
+              cursor: 'pointer',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 5,
+            }}
+          >
+            <Flame size={13} color={suite === 'kae14' ? '#E6BD83' : '#64748b'} />
+            KAE AI剪辑新库 (14)
+          </button>
           <button
             onClick={() => setSuite('esther13')}
             style={{
@@ -160,6 +180,7 @@ export const MasterApp: React.FC = () => {
 
       {/* Active Suite Stage */}
       <div style={{ flex: 1, minHeight: 0, overflow: 'auto', position: 'relative' }}>
+        {suite === 'kae14' && <Kae14App />}
         {suite === 'esther13' && <Esther13App />}
         {suite === 'top40' && <Top40App />}
         {suite === 'hub43' && <Hub43App />}
